@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="landscape">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<script src="gsap.min.js"></script>
+<script src="clips.js"></script>
+<script src="data.js"></script>
+<style>
+@font-face { font-family: "GW"; src: url("assets/gw.ttf") format("truetype"); font-display: block; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F3ECDD; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #F3ECDD; font-family: "GW", serif; color: #2B2622; }
+#stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+#overlay { position: absolute; inset: 0; }
+.seg { position: absolute; inset: 0; }
+.sub { position: absolute; left: 120px; right: 120px; bottom: 44px; height: 92px; display: flex; align-items: center; justify-content: center;
+  font-size: 54px; letter-spacing: 2px; background: rgba(243,236,221,.92); border-top: 2px solid rgba(43,38,34,.15); border-radius: 14px; white-space: nowrap; }
+.vtag { position: absolute; right: 70px; top: 70px; writing-mode: vertical-rl; font-size: 54px; letter-spacing: 10px; color: #2B2622; border-right: 4px solid #B23A2E; padding-right: 14px; }
+.thead, .shead { position: absolute; left: 110px; top: 70px; font-size: 44px; color: #B23A2E; letter-spacing: 4px; }
+.tbody { position: absolute; left: 190px; right: 230px; top: 190px; bottom: 140px; display: flex; flex-wrap: wrap; align-content: center; justify-content: flex-start; line-height: 1.85; letter-spacing: 3px; }
+.tbody > span { display: inline; }
+.tbody.poem { display: flex; flex-direction: column; flex-wrap: nowrap; justify-content: center; align-items: center; text-align: center; }
+.tbody.poem > span { display: block; white-space: nowrap; }
+.tbody .key { }
+.card { position: absolute; left: 90px; top: 150px; min-width: 300px; max-width: 640px; padding: 20px 30px 22px; background: #fffaf0; border: 4px solid #2B2622; border-radius: 18px; box-shadow: 6px 8px 0 rgba(43,38,34,.12); }
+.card.right { left: auto; right: 150px; top: auto; bottom: 120px; }
+.cbig { font-size: 64px; letter-spacing: 6px; }
+.czy { font-size: 38px; color: #B23A2E; margin-top: 4px; letter-spacing: 4px; }
+.cnote { font-size: 34px; margin-top: 8px; line-height: 1.45; }
+.balloon { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; color: #2B2622; white-space: nowrap; }
+.ttitle { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 150px; letter-spacing: 24px; }
+.ttitle span { display: inline-block; }
+.tauthor { position: absolute; left: 0; right: 0; top: 540px; text-align: center; font-size: 56px; letter-spacing: 10px; }
+.tsrc { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 38px; letter-spacing: 6px; color: rgba(43,38,34,.7); }
+.seal { position: absolute; display: flex; align-items: center; justify-content: center; gap: 2px; background: #B23A2E; color: #F7EFE0; border-radius: 8px; padding: 10px; writing-mode: vertical-rl; letter-spacing: 2px; }
+.seal span { display: block; }
+.tseal { right: 360px; top: 300px; font-size: 44px; width: 112px; height: 112px; }
+.wgrid { position: absolute; left: 150px; right: 200px; top: 180px; bottom: 170px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 40px; align-content: center; }
+.wgrid.many { grid-template-columns: repeat(4, 1fr); gap: 22px 28px; }
+.witem { background: #fffaf0; border: 3px solid #2B2622; border-radius: 16px; padding: 16px 20px; text-align: center; }
+.ww { font-size: 60px; letter-spacing: 4px; }
+.wz { font-size: 34px; color: #B23A2E; letter-spacing: 3px; margin-top: 2px; }
+.wm { font-size: 30px; margin-top: 6px; line-height: 1.35; }
+.wgrid.many .ww { font-size: 50px; } .wgrid.many .wz { font-size: 30px; } .wgrid.many .wm { font-size: 27px; }
+.ebig { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font-size: 130px; letter-spacing: 22px; }
+.ebig span { display: inline-block; }
+.esmall { position: absolute; left: 200px; right: 200px; top: 480px; text-align: center; font-size: 46px; line-height: 1.6; letter-spacing: 3px; }
+.eseal { right: 300px; top: 150px; font-size: 40px; width: 104px; height: 104px; }
+.ecredit { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-size: 24px; color: rgba(43,38,34,.55); letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="1920" data-height="1080">
+  <section id="scene" class="clip" data-start="0" data-duration="__DUR__" data-track-index="1">
+    <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="overlay"></div>
+  </section>
+</div>
+<script>if (document.fonts && document.fonts.load) { document.fonts.load('60px GW'); }</script>
+<script src="stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+demo/
+work/
+tts/
+output/
+__pycache__/
+*.pyc

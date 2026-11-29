@@ -1,0 +1,6 @@
+numpy
+pillow
+scipy
+fonttools
+google-genai
+edge-tts        # 選用：免金鑰配音 --edge
