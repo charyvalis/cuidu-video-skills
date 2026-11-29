@@ -1,6 +1,6 @@
 """五聲音階配樂產生器：為 3D 闖關遊戲自動作曲，輸出可無縫循環的 mp3。
 
-用法：python tools/guwen3d/compose.py <輸出資料夾> [--only title,yard] [--seed 7]
+用法：python ../cuidu-video-skills/guwen3d/compose.py <輸出資料夾> [--only title,yard] [--seed 7]
 需要：numpy、ffmpeg（在 PATH 內）
 
 每首曲子由 TRACKS 設定：速度、調式、樂器、小節數。旋律用固定亂數種子產生，

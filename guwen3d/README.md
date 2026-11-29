@@ -1,11 +1,12 @@
-# tools/guwen3d：3D 闖關閱讀遊戲工具
+# guwen3d：3D 闖關閱讀遊戲工具
 
-做法與資料格式見 `docs/guwen3d/SKILL.md`。
+做法與資料格式見同資料夾 `SKILL.md`；老師版說明見 `使用說明.md`。
+以下指令都在 guwen-site 資料夾裡執行，工具放在旁邊的 cuidu-video-skills。
 
 | 檔案 | 用途 |
 |---|---|
-| `check.py` | 自動檢查：`python tools/guwen3d/check.py all guwen-site/courses/book1/l07-jiqu/game3d`（需 `pip install playwright`） |
-| `compose.py` | 五聲音階配樂：`python tools/guwen3d/compose.py guwen-site/courses/book1/l07-jiqu/game3d/music`（需 numpy、ffmpeg） |
+| `check.py` | 自動檢查：`python ../cuidu-video-skills/guwen3d/check.py all courses/book1/l07-jiqu/game3d`（需 `pip install playwright`） |
+| `compose.py` | 五聲音階配樂：`python ../cuidu-video-skills/guwen3d/compose.py courses/book1/l07-jiqu/game3d/music`（需 numpy、ffmpeg） |
 
 ## 重新打包 three.min.js
 
