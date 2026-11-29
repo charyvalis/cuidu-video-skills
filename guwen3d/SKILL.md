@@ -1,13 +1,24 @@
 ---
 name: guwen-3d-game
-description: 把任何一課國文課文做成 3D 闖關閱讀遊戲（每一課通用）。使用者說「做 3D 教學遊戲」「課文做成遊戲」「沉浸式閱讀遊戲」「Three.js 教學遊戲」時使用。涵蓋：讀懂教材 → 設計互動 → 建立世界 → 做完再驗證。發布到 guwen-site 依 README 流程（開分支、PR、預覽確認後合併）。
+description: 把任何一課國文課文做成 3D 闖關閱讀遊戲（Three.js，每課通用）。說「做 3D 教學遊戲」「3D 遊戲」「闖關遊戲」「課文做成遊戲」「沉浸式閱讀遊戲」「走進課文」「game3d」時使用。
 ---
 
-# 國文 3D 闖關遊戲：通用做法（v0.1）
+# 國文 3D 闖關遊戲：通用做法（v0.2）
 
 > 參考來源：一位老師的〈鳥〉遊戲 SKILL（edu_3d_game_workflow）。保留它的四步流程與自動檢查精神，
 > 改成「**一套共用引擎 + 每課一份 lesson.js**」，換課只寫內容，不重寫程式。
-> 第一個實作：〈兒時記趣〉`guwen-site/courses/book1/l07-jiqu/game3d/`（設計書 `docs/guwen3d/l07-jiqu-design.md`）。
+> 第一個實作：〈兒時記趣〉`guwen-site/courses/book1/l07-jiqu/game3d/`（設計書 `cuidu-video-skills/guwen3d/l07-jiqu-design.md`）。
+> 回覆老師一律用中文、白話、不用技術術語。任何要花錢的東西先問老師（她不綁信用卡）。
+
+## 開始前：要用到的兩個倉庫
+
+1. `charyvalis/guwen-site`：共用引擎與每課遊戲成品（給學生玩的東西都在這裡）。
+2. `charyvalis/cuidu-video-skills`：本技能的工具，在 `guwen3d/`：`check.py`、`compose.py`、每課設計書、`README.md`（重新打包 Three.js）。
+
+### 先問老師（缺的才問，一次問完）
+- 哪一冊哪一課？課文用網站講義版本還是課本？
+- 這課想讓學生特別讀懂什麼（寫作手法、情緒轉折、某幾句譬喻）？
+- 收集物名稱、畫風有沒有偏好（沒有就給三種草圖讓她選）。
 
 ## 0. 核心原則
 
@@ -23,7 +34,7 @@ description: 把任何一課國文課文做成 3D 闖關閱讀遊戲（每一課
 
 ```
 guwen-site/assets/guwen3d/          共用引擎（每一課共用，不要複製到課程資料夾）
-  three.min.js                      Three.js r160，打包成全域 THREE（重新打包方法見 tools/guwen3d/README.md）
+  three.min.js                      Three.js r160，打包成全域 THREE（重新打包方法見 cuidu-video-skills/guwen3d/README.md）
   engine.js                         渲染、ENV 光影、移動與搖桿、HUD、對話框、題型、互動元件、存檔、證書、配樂、除錯鉤子
   engine.css
 guwen-site/courses/bookN/lXX-xxx/game3d/
@@ -31,10 +42,9 @@ guwen-site/courses/bookN/lXX-xxx/game3d/
   lesson.js                         這一課的全部內容
   source.txt                        老師確認的課文（text 檢查用）
   music/*.mp3                       配樂（compose.py 產生，或老師提供）
-tools/guwen3d/
+cuidu-video-skills/guwen3d/
   check.py                          檢查工具：data／text／play／touch／perf／all
   compose.py                        五聲音階配樂產生器
-docs/guwen3d/
   SKILL.md                          本文件
   lXX-xxx-design.md                 每課的設計書（先寫、先給老師看）
 ```
@@ -46,7 +56,7 @@ docs/guwen3d/
 2. 依文意切段，每段決定是「關卡（有題目）」或「劇情站（`kind:'story'`，只讀課文）」。
 3. 找出每段的**閱讀關鍵**（寫作手法、轉折、情緒、對照），這是挑互動元件的依據。
 4. 需要注音的字依簡編本；本環境若連不到簡編本，用老師講義的注音並列給老師確認。
-5. 寫設計書 `docs/guwen3d/lXX-xxx-design.md`（關卡表、題目、美術、配樂、待確認清單）給老師確認後才實作。
+5. 寫設計書 `cuidu-video-skills/guwen3d/lXX-xxx-design.md`（關卡表、題目、美術、配樂、待確認清單）給老師確認後才實作。
 
 ### 02 設計互動：讓動作回到文意
 1. 先列「場景 × 任務 × 互動 × 閱讀目標」對照表；互動從第 3 節元件庫挑，元件不夠才在 engine.js 新增。
@@ -57,24 +67,27 @@ docs/guwen3d/
    - choice 正解位置由引擎平均分配到 A–D（不要手排）；選項長度要相近（check 會警告「正解明顯最長」）。
    - 同一關不連續 3 題同題型；全課至少 5 種題型。
 5. 答錯：扣體力（預設 25）並顯示指回課文的提示（不直接給答案）；體力歸零重玩該關。
-   **第一次就答對**才得收集物（每課自訂，〈兒時記趣〉是「趣印」），結局依比例給稱號、產生證書。
+   收集物與稱號規則以 engine.js 實際行為為準，設計書與本文件寫法要一致（〈兒時記趣〉是「趣印」），結局依比例給稱號、產生證書。
 
 ### 03 建立世界：場景、模型與聲音
 1. **場景**：`lesson.buildWorld(api)` 用 `api.props` 的程式化低多邊形模型搭場景，回傳世界物件 `W`（見第 4 節）。
    光影用 ENV 預設（summerDay、afternoon、dusk、summerNight、lampNight、dawn、noon、winter），每站 `env` 指定，換站自動插值；可在 `lesson.env` 覆寫數值。
 2. **模型**：先用程式化模型（不需 Blender、沒有授權問題）。大片草叢用 `props.grassField()`（合成一個 InstancedMesh，低階設備也順）。
    需要更精緻時再用 Blender 做 glb（單檔 < 1 MB，+Y 朝上、面向 −Z、原點在腳底）。
-3. **配樂**：`python tools/guwen3d/compose.py <game3d>/music`，依 `TRACKS` 設定（速度、調式、樂器、亂數種子）自動作曲，輸出可無縫循環的 mp3。
+3. **配樂**：`python cuidu-video-skills/guwen3d/compose.py guwen-site/courses/.../game3d/music`（需 numpy、ffmpeg），依 `TRACKS` 設定（速度、調式、樂器、亂數種子）自動作曲，輸出可無縫循環的 mp3。
    換課要換情緒就改 `TRACKS`。老師想用真實錄音時，用 CC0 來源下載，檔名對上 `lesson.music.tracks`，來源寫進設計書。
    重點音效時呼叫 `api.MUSIC.duck(true/false)` 壓低配樂。預設音量 0.2，右上可關。
 4. **操作**（引擎內建）：電腦 WASD／方向鍵＋拖曳轉頭、E/Enter 互動、空白鍵按住、C 蹲下；觸控左下類比搖桿＋拖畫面轉頭；畫面高度跟著 visualViewport。
 
 ### 04 做完再驗證：把品質寫進流程
-先完成一兩關給老師試玩，確認方向後再擴充全篇。`pip install playwright` 後：
+先完成一兩關給老師試玩，確認方向後再擴充全篇。`pip install playwright` 並 `playwright install chromium` 後，在 guwen-site 資料夾裡執行：
 
 ```
-python tools/guwen3d/check.py all <遊戲資料夾>
+cd guwen-site
+python ../cuidu-video-skills/guwen3d/check.py all courses/bookN/lXX-xxx/game3d
 ```
+
+（check.py 會往上找 `assets/guwen3d/engine.js`，所以遊戲資料夾一定要在 guwen-site 裡。）
 
 | 子命令 | 檢查內容 |
 |---|---|
@@ -86,6 +99,9 @@ python tools/guwen3d/check.py all <遊戲資料夾>
 
 截圖（`QA/`，不進 git）一定要**目視**：場景是否看得清楚、HUD 是否遮擋、證書版面。
 自動檢查**不涵蓋**：聲音好不好聽、iPad Safari 工具列收放（須真機）、實體 GPU 設備的幀率。這些列在回報的「未驗證項目」。
+
+### 05 上線
+老師確認後，guwen-site 開分支 → PR → 預覽確認 → **當天合併上線，不留 PR 到隔天**。設計書同步推到 cuidu-video-skills。回報附網址與 QR code。
 
 ## 3. 互動元件庫（engine.js 的 `MECH`）
 
@@ -100,7 +116,7 @@ python tools/guwen3d/check.py all <遊戲資料夾>
 | `crouch` 蹲 | 到指定地點蹲下、保持不動，出現想像標籤 | 視角轉換、類疊、誇飾 | `at`、`eye`、`hold`、`labels:[{pos,text,sub}]` | 蹲其身，使與臺齊 |
 | `cutscene` 過場 | 演出一段事件（鏡頭、震動、音效） | 情節、情緒轉折 | `run`：世界裡的函式名 | 龐然大物 |
 
-新增元件要寫清楚：動作、對應閱讀目標、成功／失敗條件、觸控時怎麼操作，並在 `check.py` 的 `run_mech` 加上自動操作方法。
+新增元件要寫清楚：動作、對應閱讀目標、成功／失敗條件、觸控時怎麼操作，並在 `check.py` 的 `run_mech` 加上自動操作方法，再把新元件補進本表。
 
 ## 4. lesson.js 格式
 
