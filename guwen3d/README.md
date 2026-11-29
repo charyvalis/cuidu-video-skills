@@ -1,4 +1,4 @@
-# tools/guwen3d：3D 闖關閱讀遊戲工具
+# guwen3d：3D 闖關閱讀遊戲工具
 
 做法與資料格式見同資料夾 `SKILL.md`；老師版說明見 `使用說明.md`。
 以下指令都在 guwen-site 資料夾裡執行，工具放在旁邊的 cuidu-video-skills。

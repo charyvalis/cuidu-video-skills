@@ -1,12 +1,12 @@
 """國文 3D 闖關遊戲：自動檢查工具（每一課通用）。
 
 用法：
-  python tools/guwen3d/check.py data  <遊戲資料夾>        資料格式、題目、課文依據、檔案
-  python tools/guwen3d/check.py text  <遊戲資料夾> [--source source.txt] [--map 遊戲字=來源字,…]
-  python tools/guwen3d/check.py play  <遊戲資料夾>        自動玩完整場（含答錯扣血、體力歸零重玩、證書、解鎖）
-  python tools/guwen3d/check.py touch <遊戲資料夾>        手機直／橫向觸控搖桿與版面
-  python tools/guwen3d/check.py perf  <遊戲資料夾>        4× CPU 降速時的幀率（模擬學校 Chromebook）
-  python tools/guwen3d/check.py all   <遊戲資料夾>
+  python ../cuidu-video-skills/guwen3d/check.py data  <遊戲資料夾>        資料格式、題目、課文依據、檔案
+  python ../cuidu-video-skills/guwen3d/check.py text  <遊戲資料夾> [--source source.txt] [--map 遊戲字=來源字,…]
+  python ../cuidu-video-skills/guwen3d/check.py play  <遊戲資料夾>        自動玩完整場（含答錯扣血、體力歸零重玩、證書、解鎖）
+  python ../cuidu-video-skills/guwen3d/check.py touch <遊戲資料夾>        手機直／橫向觸控搖桿與版面
+  python ../cuidu-video-skills/guwen3d/check.py perf  <遊戲資料夾>        4× CPU 降速時的幀率（模擬學校 Chromebook）
+  python ../cuidu-video-skills/guwen3d/check.py all   <遊戲資料夾>
 共同選項：--headed（顯示瀏覽器）、--port 8799
 需要：pip install playwright（瀏覽器：playwright install chromium，或設定 G3D_CHROME 指向 Chrome/Chromium 執行檔）
 截圖存到 <遊戲資料夾>/QA/（已列入 .gitignore，不上傳）。有失敗時 exit code 1。
